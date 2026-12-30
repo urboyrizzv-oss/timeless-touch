@@ -3,45 +3,40 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Timeless Touch | Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeless Touch Admin</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f5f0e5;font-family:Arial,sans-serif}
+body{margin:0;background:#090909;color:#f5ead2;font-family:Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px}
+header{padding:22px 0;border-bottom:1px solid #80663b}
+h1{letter-spacing:4px;font-size:25px}
 .gold{color:#d6b56d}
-.container{max-width:1000px;margin:auto;padding:24px}
-header{border-bottom:1px solid #5b4826;padding:20px 0;margin-bottom:30px}
-h1{letter-spacing:4px;font-size:25px;margin:0}
-.sub{color:#b6a98d;font-size:12px;letter-spacing:3px;margin-top:8px}
-.panel{background:#151515;border:1px solid #4b3b22;border-radius:14px;padding:24px;margin:20px 0}
-input{width:100%;padding:15px;margin:9px 0;background:#090909;color:white;border:1px solid #66512e;border-radius:8px;font-size:15px}
-button{background:#c9a45c;color:#100d08;border:0;padding:14px 20px;border-radius:8px;font-weight:bold;width:100%;margin-top:12px;font-size:15px}
+.panel,.tile{background:#171717;border:1px solid #594525;border-radius:12px;padding:20px;margin:16px 0}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#090909;color:white;border:1px solid #80663b;border-radius:7px}
+button{padding:12px 16px;background:#c9a45c;color:#100d08;border:0;border-radius:7px;font-weight:bold;margin:5px 0;cursor:pointer}
 button.secondary{background:#29231a;color:#e6c783;border:1px solid #80663b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.tile{background:#191919;border:1px solid #4b3b22;padding:22px;border-radius:12px}
-.tile h3{color:#d6b56d;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.item{border:1px solid #594525;border-radius:10px;padding:14px;margin:12px 0}
+.item img{width:85px;height:85px;object-fit:cover;border-radius:8px;margin:4px}
 .muted{color:#aaa;font-size:13px;line-height:1.6}
-#dashboard,#login{display:none}
-#message{color:#e5bd72;font-size:14px;line-height:1.5;margin-top:12px}
-footer{text-align:center;color:#8c7b5a;font-size:11px;letter-spacing:2px;padding:30px}
+#login,#dashboard{display:none}
+#message{color:#e5bd72}
 </style>
 </head>
 <body>
-<div class="container">
+<main>
 <header>
 <h1>TIMELESS <span class="gold">TOUCH</span></h1>
-<div class="sub">OWNER CONTROL CENTER · ADMIN PANEL</div>
+<p class="muted">OWNER CONTROL CENTER · ADMIN PANEL</p>
 </header>
 
-<section id="loading" class="panel">
-<p class="gold">Connecting securely to Supabase...</p>
-</section>
+<section id="loading" class="panel">Connecting...</section>
 
 <section id="login" class="panel">
 <h2 class="gold">Owner Login</h2>
-<p class="muted">Sign in with your authorised administrator account.</p>
 <form id="loginForm">
-<input id="email" type="email" placeholder="Email address" required>
+<input id="email" type="email" placeholder="Email" required>
 <input id="password" type="password" placeholder="Password" required>
 <button type="submit">SECURE LOGIN</button>
 </form>
@@ -51,99 +46,252 @@ footer{text-align:center;color:#8c7b5a;font-size:11px;letter-spacing:2px;padding
 <section id="dashboard">
 <div class="panel">
 <h2>Welcome, <span class="gold">Owner.</span></h2>
-<p class="muted">Your secure administration session is active.</p>
-<p>STORE STATUS: <span class="gold">Online</span></p>
+<p>STORE STATUS: Online</p>
 <p>OWNER: SK Riaz</p>
 <button class="secondary" id="logout">Sign Out</button>
 </div>
 
-<h2 class="gold">Store Management</h2>
-<div class="grid">
-<div class="tile"><h3>Product Management</h3><p class="muted">Add and manage your product catalogue.</p></div>
-<div class="tile"><h3>Product Images</h3><p class="muted">Manage product photos and galleries.</p></div>
-<div class="tile"><h3>Pricing & Offers</h3><p class="muted">Set prices and promotional offers.</p></div>
-<div class="tile"><h3>Delivery Settings</h3><p class="muted">Configure delivery charges.</p></div>
-<div class="tile"><h3>Staff Management</h3><p class="muted">Manage staff accounts and permissions.</p></div>
-<div class="tile"><h3>Store Settings</h3><p class="muted">Manage store information and appearance.</p></div>
-</div>
-<p class="muted">Dashboard access is checked against the Supabase admin_users system. Store management tools will be connected next.</p>
-</section>
+<div class="panel">
+<h2 class="gold">Add / Edit Product</h2>
+<form id="productForm">
+<input id="productName" placeholder="Product name" required>
+<textarea id="description" placeholder="Product description"></textarea>
+<select id="category" required>
+<option value="">Choose category</option>
+<option>Cat Houses</option>
+<option>Miniature Model Houses</option>
+<option>Home Decor</option>
+<option>Playing Cards</option>
+</select>
+<input id="price" type="number" min="0" step="0.01" placeholder="Price" required>
+<label class="muted">Product images (multiple allowed)</label>
+<input id="images" type="file" accept="image/*" multiple>
+<label><input id="active" type="checkbox" checked style="width:auto"> Active product</label>
+<button type="submit" id="saveButton">SAVE PRODUCT</button>
+<button type="button" class="secondary" id="cancelEdit">CANCEL EDIT</button>
+</form>
+<p id="productMessage" class="muted"></p>
 </div>
 
-<footer>TIMELESS TOUCH · SECURE OWNER CONTROL CENTER</footer>
+<div class="panel">
+<h2 class="gold">Product Catalogue</h2>
+<div id="products">Loading products...</div>
+</div>
+</section>
+</main>
 
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = 'https://jddggvehjsqctgxahpxc.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_2lQSwLyrAYt_omx0UIuaIQ_ddRya5wP';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabase=createClient(
+'https://jddggvehjsqctgxahpxc.supabase.co',
+'sb_publishable_2lQSwLyrAYt_omx0UIuaIQ_ddRya5wP'
+);
 
-const loading = document.getElementById('loading');
-const login = document.getElementById('login');
-const dashboard = document.getElementById('dashboard');
-const message = document.getElementById('message');
+const $=id=>document.getElementById(id);
+let editingId=null;
 
-function showLogin(text = '') {
-  loading.style.display = 'none';
-  dashboard.style.display = 'none';
-  login.style.display = 'block';
-  message.textContent = text;
+function showLogin(message=''){
+$('loading').style.display='none';
+$('dashboard').style.display='none';
+$('login').style.display='block';
+$('message').textContent=message;
 }
 
-async function checkAdmin() {
-  const { data: { session } } = await supabase.auth.getSession();
-
-  if (!session) {
-    showLogin();
-    return;
-  }
-
-  const { data, error } = await supabase.rpc('is_admin');
-
-  if (error || data !== true) {
-    await supabase.auth.signOut();
-    showLogin('This account is not authorised as an administrator.');
-    return;
-  }
-
-  loading.style.display = 'none';
-  login.style.display = 'none';
-  dashboard.style.display = 'block';
+async function checkAdmin(){
+const {data:{session}}=await supabase.auth.getSession();
+if(!session){showLogin();return;}
+const {data,error}=await supabase.rpc('is_admin');
+if(error||data!==true){
+await supabase.auth.signOut();
+showLogin('This account is not authorised.');
+return;
+}
+$('loading').style.display='none';
+$('login').style.display='none';
+$('dashboard').style.display='block';
+await loadProducts();
 }
 
-document.getElementById('loginForm').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  message.textContent = 'Checking your account...';
-
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-
-  const { error } = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    showLogin('Login failed: ' + error.message);
-    return;
-  }
-
-  await checkAdmin();
+$('loginForm').addEventListener('submit',async e=>{
+e.preventDefault();
+$('message').textContent='Checking...';
+const {error}=await supabase.auth.signInWithPassword({
+email:$('email').value.trim(),
+password:$('password').value
+});
+if(error){showLogin(error.message);return;}
+await checkAdmin();
 });
 
-document.getElementById('logout').addEventListener('click', async () => {
-  await supabase.auth.signOut();
-  showLogin('You have signed out.');
+$('logout').onclick=async()=>{
+await supabase.auth.signOut();
+showLogin('Signed out.');
+};
+
+function resetForm(){
+editingId=null;
+$('productForm').reset();
+$('active').checked=true;
+$('saveButton').textContent='SAVE PRODUCT';
+}
+
+$('cancelEdit').onclick=resetForm;
+
+async function loadProducts(){
+const {data,error}=await supabase
+.from('products')
+.select('*')
+.order('created_at',{ascending:false});
+
+if(error){$('products').textContent=error.message;return;}
+
+$('products').innerHTML='';
+
+for(const p of data||[]){
+const div=document.createElement('div');
+div.className='item';
+
+const title=document.createElement('h3');
+title.textContent=p.name;
+const info=document.createElement('p');
+info.className='muted';
+info.textContent=(p.category||'Uncategorized')+' · '+p.price+' · '+(p.is_active?'Active':'Inactive');
+
+const edit=document.createElement('button');
+edit.textContent='EDIT';
+edit.onclick=()=>editProduct(p);
+
+const toggle=document.createElement('button');
+toggle.className='secondary';
+toggle.textContent=p.is_active?'DEACTIVATE':'ACTIVATE';
+toggle.onclick=()=>toggleProduct(p);
+
+const del=document.createElement('button');
+del.className='secondary';
+del.textContent='DELETE';
+del.onclick=()=>deleteProduct(p);
+
+div.append(title,info,edit,toggle,del);
+$('products').append(div);
+
+const {data:imgs}=await supabase.from('product_images')
+.select('image_url')
+.eq('product_id',p.id)
+.order('sort_order');
+
+for(const img of imgs||[]){
+const image=document.createElement('img');
+image.src=img.image_url;
+image.alt=p.name;
+div.insertBefore(image,info);
+}
+}
+}
+
+async function editProduct(p){
+editingId=p.id;
+$('productName').value=p.name||'';
+$('description').value=p.description||'';
+$('category').value=p.category||'';
+$('price').value=p.price||'';
+$('active').checked=!!p.is_active;
+$('saveButton').textContent='UPDATE PRODUCT';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function toggleProduct(p){
+const {error}=await supabase.from('products')
+.update({is_active:!p.is_active}).eq('id',p.id);
+if(error){alert(error.message);return;}
+await loadProducts();
+}
+
+async function deleteProduct(p){
+if(!confirm('Delete this product?'))return;
+const {data:imgs}=await supabase.from('product_images')
+.select('image_url').eq('product_id',p.id);
+
+if(imgs?.length){
+const paths=imgs.map(x=>{
+try{return new URL(x.image_url).pathname.split('/product-images/')[1]}
+catch{return null}
+}).filter(Boolean);
+if(paths.length)await supabase.storage.from('product-images').remove(paths);
+}
+
+const {error:imgError}=await supabase.from('product_images')
+.delete().eq('product_id',p.id);
+if(imgError){alert(imgError.message);return;}
+
+const {error}=await supabase.from('products').delete().eq('id',p.id);
+if(error){alert(error.message);return;}
+await loadProducts();
+}
+
+$('productForm').addEventListener('submit',async e=>{
+e.preventDefault();
+$('productMessage').textContent='Saving product...';
+
+const product={
+name:$('productName').value.trim(),
+description:$('description').value.trim(),
+category:$('category').value,
+price:Number($('price').value),
+is_active:$('active').checked
+};
+
+let productId=editingId;
+
+if(editingId){
+const {error}=await supabase.from('products')
+.update(product).eq('id',editingId);
+if(error){$('productMessage').textContent=error.message;return;}
+}else{
+const {data,error}=await supabase.from('products')
+.insert(product).select('id').single();
+if(error){$('productMessage').textContent=error.message;return;}
+productId=data.id;
+}
+
+const files=[...$('images').files];
+for(let i=0;i<files.length;i++){
+const file=files[i];
+const ext=file.name.split('.').pop().replace(/[^a-zA-Z0-9]/g,'');
+const path=productId+'/'+crypto.randomUUID()+'.'+ext;
+
+const {error:uploadError}=await supabase.storage
+.from('product-images').upload(path,file,{contentType:file.type});
+
+if(uploadError){
+$('productMessage').textContent='Image upload error: '+uploadError.message;
+return;
+}
+
+const {data:urlData}=supabase.storage.from('product-images').getPublicUrl(path);
+
+const {error:dbError}=await supabase.from('product_images').insert({
+product_id:productId,
+image_url:urlData.publicUrl,
+sort_order:i+1
 });
 
-supabase.auth.onAuthStateChange(() => {
-  checkAdmin();
+if(dbError){
+$('productMessage').textContent='Image record error: '+dbError.message;
+return;
+}
+}
+
+$('productMessage').textContent='Product saved successfully.';
+resetForm();
+await loadProducts();
 });
 
-checkAdmin().catch(() => {
-  showLogin('Connection error. Please refresh and try again.');
+supabase.auth.onAuthStateChange(()=>{
+setTimeout(()=>checkAdmin(),0);
 });
+
+checkAdmin().catch(e=>showLogin(e.message));
 </script>
 </body>
 </html>
