@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeless Touch | Luxury Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #08090c;
+  color: #f5f0e7;
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  background:
+    radial-gradient(ellipse at 50% 40%, #24201a 0%, #101014 45%, #08090c 80%);
+  position: relative;
+}
+
+.intro small {
+  color: #c8a96e;
+  letter-spacing: 6px;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.intro h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 11vw, 100px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.05;
+}
+
+.intro h1 span { color: #d8b878; }
+
+.intro p {
+  margin-top: 25px;
+  color: #aaa39a;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.enter {
+  margin-top: 50px;
+  padding: 15px 34px;
+  border: 1px solid #b99a61;
+  color: #e4c78f;
+  background: transparent;
+  letter-spacing: 3px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.enter:hover {
+  background: #c8a96e;
+  color: #08090c;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(8,9,12,.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(200,169,110,.18);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  letter-spacing: 2px;
+  color: #e3c48a;
+}
+
+nav a {
+  color: #d5d0c7;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-left: 20px;
+}
+
+.hero {
+  min-height: 80vh;
+  padding: 100px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(8,9,12,.95), rgba(8,9,12,.35)),
+    radial-gradient(ellipse at 75% 45%, #51412a, #15151a 55%, #08090c);
+}
+
+.hero .tag {
+  color: #d3b47b;
+  letter-spacing: 5px;
+  font-size: 10px;
+  margin-bottom: 25px;
+}
+
+.hero h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 10vw, 105px);
+  line-height: .98;
+  font-weight: 400;
+  max-width: 750px;
+}
+
+.hero h2 em {
+  color: #d7b77c;
+  font-weight: 400;
+}
+
+.hero p {
+  max-width: 420px;
+  color: #aaa39a;
+  line-height: 1.9;
+  font-size: 13px;
+  margin-top: 28px;
+}
+
+.shop-btn {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 35px;
+  padding: 15px 30px;
+  background: #c9aa70;
+  color: #101014;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.section {
+  padding: 100px 8%;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-head small {
+  color: #c9aa70;
+  letter-spacing: 5px;
+  font-size: 10px;
+}
+
+.section-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 7vw, 65px);
+  font-weight: 400;
+  margin-top: 15px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product {
+  border: 1px solid rgba(201,170,112,.2);
+  background: #111115;
+  transition: .35s;
+  overflow: hidden;
+}
+
+.product:hover {
+  transform: translateY(-8px);
+  border-color: #c9aa70;
+}
+
+.product-art {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 50%, #34302a, #17171b 65%);
+  color: #d9bd87;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  letter-spacing: 5px;
+}
+
+.product-info { padding: 25px; }
+
+.product-info small {
+  color: #c9aa70;
+  letter-spacing: 3px;
+  font-size: 9px;
+}
+
+.product-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.product-info p {
+  color: #928d86;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.story {
+  text-align: center;
+  background: #101014;
+  border-top: 1px solid rgba(201,170,112,.15);
+  border-bottom: 1px solid rgba(201,170,112,.15);
+}
+
+.story p {
+  color: #aaa39a;
+  max-width: 580px;
+  margin: 25px auto 0;
+  line-height: 2;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 55px 20px;
+  color: #858078;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+footer strong {
+  display: block;
+  color: #d7b77c;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+@media(max-width:700px) {
+  nav { padding: 0 5%; height: 65px; }
+  nav a { margin-left: 10px; font-size: 9px; }
+  .products { grid-template-columns: 1fr; }
+  .section { padding: 75px 6%; }
+  .hero { min-height: 75vh; padding: 80px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<section class="intro" id="welcome">
+  <small>Welcome to Timeless Touch</small>
+  <h1>Assalamu<br><span>Alaikum.</span></h1>
+  <p>A WORLD OF TIMELESS ELEGANCE</p>
+  <button class="enter" onclick="document.getElementById('welcome').style.display='none'; document.getElementById('home').scrollIntoView({behavior:'smooth'});">
+    ENTER THE EXPERIENCE →
+  </button>
+</section>
+
+<nav>
+  <div class="logo">TIMELESS TOUCH</div>
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#collection">SHOP</a>
+    <a href="#about">ABOUT</a>
+  </div>
+</nav>
+
+<main id="home">
+  <section class="hero">
+    <div class="tag">THE ART OF THE EXTRAORDINARY</div>
+    <h2>Elegance<br>That Feels <em>Timeless.</em></h2>
+    <p>
+      Discover a carefully curated collection where detail,
+      character and timeless design come together.
+    </p>
+    <a class="shop-btn" href="#collection">EXPLORE COLLECTION</a>
+  </section>
+
+  <section class="section" id="collection">
+    <div class="section-head">
+      <small>CURATED FOR YOU</small>
+      <h2>Featured Collection</h2>
+    </div>
+
+    <div class="products">
+      <article class="product">
+        <div class="product-art">01</div>
+        <div class="product-info">
+          <small>THE COLLECTION</small>
+          <h3>Obsidian Series</h3>
+          <p>A refined design with a distinctive character.</p>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-art">02</div>
+        <div class="product-info">
+          <small>THE COLLECTION</small>
+          <h3>Velvet Edition</h3>
+          <p>Thoughtful details meet understated elegance.</p>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-art">03</div>
+        <div class="product-info">
+          <small>THE COLLECTION</small>
+          <h3>Heritage Series</h3>
+          <p>Classic inspiration with a modern expression.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section story" id="about">
+    <div class="section-head">
+      <small>OUR PHILOSOPHY</small>
+      <h2>Beyond Ordinary.</h2>
+    </div>
+    <p>
+      Timeless Touch is built around thoughtful design,
+      refined presentation and a premium shopping experience.
+      Every detail matters.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <strong>TIMELESS TOUCH</strong>
+  CRAFTED WITH CHARACTER · © 2026
+</footer>
+
+<script>
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let width, height, flakes = [];
+
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+function createFlakes() {
+  flakes = [];
+  const count = Math.min(180, Math.floor(width * height / 6500));
+  for (let i = 0; i < count; i++) {
+    flakes.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.5 + .5,
+      speed: Math.random() * 1.5 + .5,
+      drift: Math.random() * .7 - .35,
+      alpha: Math.random() * .65 + .2
+    });
+  }
+}
+
+function animateSnow() {
+  ctx.clearRect(0, 0, width, height);
+  for (const f of flakes) {
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+    ctx.fill();
+
+    f.y += f.speed;
+    f.x += f.drift;
+
+    if (f.y > height) {
+      f.y = -5;
+      f.x = Math.random() * width;
+    }
+    if (f.x > width) f.x = 0;
+    if (f.x < 0) f.x = width;
+  }
+  requestAnimationFrame(animateSnow);
+}
+
+createFlakes();
+animateSnow();
+</script>
+
+</body>
+</html>
