@@ -5,64 +5,145 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Timeless Touch | Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0b0e;color:#f4efe6;font-family:Outfit,sans-serif}
-header{padding:22px 6%;border-bottom:1px solid #30291e;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'Cormorant Garamond',serif;font-size:27px;color:#d6b477;letter-spacing:2px}
-.status{font-size:11px;color:#d6b477;border:1px solid #65502c;padding:7px 12px;border-radius:20px}
-main{max-width:1050px;margin:auto;padding:45px 6%}
-h1{font-family:'Cormorant Garamond',serif;font-size:45px;font-weight:500}
-.sub{color:#918b80;font-size:13px;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:35px 0}
-.card{background:#151519;border:1px solid #30291e;border-radius:12px;padding:22px}
-.card small{color:#a99d89;font-size:11px;letter-spacing:1px}
-.card h2{font-size:25px;color:#d6b477;margin-top:12px}
-.section{margin-top:35px}
-.section h2{font-family:'Cormorant Garamond',serif;font-size:29px;margin-bottom:16px}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.action{background:#151519;border:1px solid #30291e;border-radius:10px;padding:20px;color:#f4efe6;text-decoration:none;display:block}
-.action strong{display:block;color:#d6b477;margin-bottom:7px}
-.action span{font-size:12px;color:#999187}
-.action:active{border-color:#d6b477}
-.note{margin-top:35px;padding:20px;border-left:2px solid #d6b477;background:#151519;color:#a9a196;font-size:12px;line-height:1.8}
-footer{text-align:center;padding:35px;color:#777;font-size:11px}
-@media(max-width:600px){.stats{grid-template-columns:1fr}.actions{grid-template-columns:1fr}h1{font-size:38px}}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f0e5;font-family:Arial,sans-serif}
+.gold{color:#d6b56d}
+.container{max-width:1000px;margin:auto;padding:24px}
+header{border-bottom:1px solid #5b4826;padding:20px 0;margin-bottom:30px}
+h1{letter-spacing:4px;font-size:25px;margin:0}
+.sub{color:#b6a98d;font-size:12px;letter-spacing:3px;margin-top:8px}
+.panel{background:#151515;border:1px solid #4b3b22;border-radius:14px;padding:24px;margin:20px 0}
+input{width:100%;padding:15px;margin:9px 0;background:#090909;color:white;border:1px solid #66512e;border-radius:8px;font-size:15px}
+button{background:#c9a45c;color:#100d08;border:0;padding:14px 20px;border-radius:8px;font-weight:bold;width:100%;margin-top:12px;font-size:15px}
+button.secondary{background:#29231a;color:#e6c783;border:1px solid #80663b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.tile{background:#191919;border:1px solid #4b3b22;padding:22px;border-radius:12px}
+.tile h3{color:#d6b56d;margin-top:0}
+.muted{color:#aaa;font-size:13px;line-height:1.6}
+#dashboard,#login{display:none}
+#message{color:#e5bd72;font-size:14px;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#8c7b5a;font-size:11px;letter-spacing:2px;padding:30px}
 </style>
 </head>
 <body>
+<div class="container">
 <header>
-<div class="logo">TIMELESS TOUCH</div>
-<div class="status">ADMIN PANEL</div>
+<h1>TIMELESS <span class="gold">TOUCH</span></h1>
+<div class="sub">OWNER CONTROL CENTER · ADMIN PANEL</div>
 </header>
-<main>
-<h1>Welcome, Owner.</h1>
-<p class="sub">Manage your store from one place.</p>
 
-<div class="stats">
-<div class="card"><small>STORE STATUS</small><h2>Online</h2></div>
-<div class="card"><small>OWNER</small><h2>SK Riaz</h2></div>
-<div class="card"><small>CONTROL</small><h2>Admin</h2></div>
+<section id="loading" class="panel">
+<p class="gold">Connecting securely to Supabase...</p>
+</section>
+
+<section id="login" class="panel">
+<h2 class="gold">Owner Login</h2>
+<p class="muted">Sign in with your authorised administrator account.</p>
+<form id="loginForm">
+<input id="email" type="email" placeholder="Email address" required>
+<input id="password" type="password" placeholder="Password" required>
+<button type="submit">SECURE LOGIN</button>
+</form>
+<p id="message"></p>
+</section>
+
+<section id="dashboard">
+<div class="panel">
+<h2>Welcome, <span class="gold">Owner.</span></h2>
+<p class="muted">Your secure administration session is active.</p>
+<p>STORE STATUS: <span class="gold">Online</span></p>
+<p>OWNER: SK Riaz</p>
+<button class="secondary" id="logout">Sign Out</button>
 </div>
 
-<div class="section">
-<h2>Store Management</h2>
-<div class="actions">
-<div class="action"><strong>Product Management</strong><span>Add and manage your product catalogue.</span></div>
-<div class="action"><strong>Product Images</strong><span>Manage product photos and galleries.</span></div>
-<div class="action"><strong>Pricing & Offers</strong><span>Set prices and promotional offers.</span></div>
-<div class="action"><strong>Delivery Settings</strong><span>Configure delivery charges.</span></div>
-<div class="action"><strong>Staff Management</strong><span>Manage staff accounts and permissions.</span></div>
-<div class="action"><strong>Store Settings</strong><span>Manage store information and appearance.</span></div>
+<h2 class="gold">Store Management</h2>
+<div class="grid">
+<div class="tile"><h3>Product Management</h3><p class="muted">Add and manage your product catalogue.</p></div>
+<div class="tile"><h3>Product Images</h3><p class="muted">Manage product photos and galleries.</p></div>
+<div class="tile"><h3>Pricing & Offers</h3><p class="muted">Set prices and promotional offers.</p></div>
+<div class="tile"><h3>Delivery Settings</h3><p class="muted">Configure delivery charges.</p></div>
+<div class="tile"><h3>Staff Management</h3><p class="muted">Manage staff accounts and permissions.</p></div>
+<div class="tile"><h3>Store Settings</h3><p class="muted">Manage store information and appearance.</p></div>
 </div>
+<p class="muted">Dashboard access is checked against the Supabase admin_users system. Store management tools will be connected next.</p>
+</section>
 </div>
 
-<div class="note">
-<strong>Security notice</strong><br>
-This is currently the dashboard design preview. Secure owner login, staff permissions and database operations will be connected through Supabase in the next stage.
-</div>
-</main>
-<footer>TIMELESS TOUCH · OWNER CONTROL CENTER</footer>
+<footer>TIMELESS TOUCH · SECURE OWNER CONTROL CENTER</footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://jddggvehjsqctgxahpxc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_2lQSwLyrAYt_omx0UIuaIQ_ddRya5wP';
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const loading = document.getElementById('loading');
+const login = document.getElementById('login');
+const dashboard = document.getElementById('dashboard');
+const message = document.getElementById('message');
+
+function showLogin(text = '') {
+  loading.style.display = 'none';
+  dashboard.style.display = 'none';
+  login.style.display = 'block';
+  message.textContent = text;
+}
+
+async function checkAdmin() {
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session) {
+    showLogin();
+    return;
+  }
+
+  const { data, error } = await supabase.rpc('is_admin');
+
+  if (error || data !== true) {
+    await supabase.auth.signOut();
+    showLogin('This account is not authorised as an administrator.');
+    return;
+  }
+
+  loading.style.display = 'none';
+  login.style.display = 'none';
+  dashboard.style.display = 'block';
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  message.textContent = 'Checking your account...';
+
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showLogin('Login failed: ' + error.message);
+    return;
+  }
+
+  await checkAdmin();
+});
+
+document.getElementById('logout').addEventListener('click', async () => {
+  await supabase.auth.signOut();
+  showLogin('You have signed out.');
+});
+
+supabase.auth.onAuthStateChange(() => {
+  checkAdmin();
+});
+
+checkAdmin().catch(() => {
+  showLogin('Connection error. Please refresh and try again.');
+});
+</script>
 </body>
 </html>
