@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeless Touch | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0e;color:#f4efe6;font-family:Outfit,sans-serif}
+header{padding:22px 6%;border-bottom:1px solid #30291e;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Cormorant Garamond',serif;font-size:27px;color:#d6b477;letter-spacing:2px}
+.status{font-size:11px;color:#d6b477;border:1px solid #65502c;padding:7px 12px;border-radius:20px}
+main{max-width:1050px;margin:auto;padding:45px 6%}
+h1{font-family:'Cormorant Garamond',serif;font-size:45px;font-weight:500}
+.sub{color:#918b80;font-size:13px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:35px 0}
+.card{background:#151519;border:1px solid #30291e;border-radius:12px;padding:22px}
+.card small{color:#a99d89;font-size:11px;letter-spacing:1px}
+.card h2{font-size:25px;color:#d6b477;margin-top:12px}
+.section{margin-top:35px}
+.section h2{font-family:'Cormorant Garamond',serif;font-size:29px;margin-bottom:16px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.action{background:#151519;border:1px solid #30291e;border-radius:10px;padding:20px;color:#f4efe6;text-decoration:none;display:block}
+.action strong{display:block;color:#d6b477;margin-bottom:7px}
+.action span{font-size:12px;color:#999187}
+.action:active{border-color:#d6b477}
+.note{margin-top:35px;padding:20px;border-left:2px solid #d6b477;background:#151519;color:#a9a196;font-size:12px;line-height:1.8}
+footer{text-align:center;padding:35px;color:#777;font-size:11px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.actions{grid-template-columns:1fr}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TIMELESS TOUCH</div>
+<div class="status">ADMIN PANEL</div>
+</header>
+<main>
+<h1>Welcome, Owner.</h1>
+<p class="sub">Manage your store from one place.</p>
+
+<div class="stats">
+<div class="card"><small>STORE STATUS</small><h2>Online</h2></div>
+<div class="card"><small>OWNER</small><h2>SK Riaz</h2></div>
+<div class="card"><small>CONTROL</small><h2>Admin</h2></div>
+</div>
+
+<div class="section">
+<h2>Store Management</h2>
+<div class="actions">
+<div class="action"><strong>Product Management</strong><span>Add and manage your product catalogue.</span></div>
+<div class="action"><strong>Product Images</strong><span>Manage product photos and galleries.</span></div>
+<div class="action"><strong>Pricing & Offers</strong><span>Set prices and promotional offers.</span></div>
+<div class="action"><strong>Delivery Settings</strong><span>Configure delivery charges.</span></div>
+<div class="action"><strong>Staff Management</strong><span>Manage staff accounts and permissions.</span></div>
+<div class="action"><strong>Store Settings</strong><span>Manage store information and appearance.</span></div>
+</div>
+</div>
+
+<div class="note">
+<strong>Security notice</strong><br>
+This is currently the dashboard design preview. Secure owner login, staff permissions and database operations will be connected through Supabase in the next stage.
+</div>
+</main>
+<footer>TIMELESS TOUCH · OWNER CONTROL CENTER</footer>
+</body>
+</html>
